@@ -15,13 +15,16 @@ RPC `https://rpc.onyx.testnets.gno.land:443`, faucet https://faucet.gno.land.
 - Module path is set to
   `gno.land/r/g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023/pinjamkit` and
   tests re-pass 13/13 after the rename.
-- **Blocker: transaction broadcast from this VM.** Reads (GET) work, but
-  POST JSON-RPC to the Onyx RPC is refused by this machine's egress
-  approval gate (HTTP 403), so `gnokey maketx addpkg` cannot broadcast
-  from here until that approval is granted or the signing commands run
-  from a machine with direct internet. A local CONNECT shim does tunnel
-  TLS to the RPC (ALPN `http/1.1` required), but it does not change the
-  POST refusal.
+- **Blocker: transaction broadcast from this VM.** The project owner
+  explicitly approved the testnet broadcast on 13 Dec 2026 17:07 WIB, but
+  as of that evening this machine's egress gate still stalls TLS to
+  `rpc.onyx.testnets.gno.land` (CONNECT succeeds, the TLS handshake then
+  times out with zero bytes; `gnokey` fails with "tls: first record does
+  not look like a TLS handshake"). The gnoweb host
+  `onyx.testnets.gno.land` and the faucet answer normally, and the realm
+  page still returns 404, so nothing has been deployed yet. Retry the
+  simulate + broadcast below once egress to the RPC host is actually
+  open, or run the signing commands from a machine with direct internet.
 
 ## Steps
 
