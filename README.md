@@ -31,11 +31,23 @@ Gno.land testnet Onyx (`onyx-1`).
   escrow, return marking, clean/late/damage settlement, inspector dispute
   resolution, overdue forfeit, per-address lending history, gnoweb `Render`.
 - Tests: **13/13 passing** (`gno test -v .`), `gno lint` clean, Gno v1.8.1.
-- Deployment to Onyx: `addpkg` broadcast 14 Dec 2026 (tx
-  `RnQfxuRwkkNVxRmL1kfZ1QpYVDOKS6RAWaregkIxQXo=`, height 1837342) to
-  `gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit`; the package
-  is stored inert under Onyx's code-submission policy, waiting for a package
-  approver to enable it. See `docs/DEPLOY.md`.
+- Deployment to Onyx: **live** at
+  https://onyx.testnets.gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit
+  (`addpkg` tx `RnQfxuRwkkNVxRmL1kfZ1QpYVDOKS6RAWaregkIxQXo=`, height 1837342;
+  enabled by a package approver under Onyx's inert code-submission policy).
+- On-chain demo run 14 Dec 2026, end to end on Onyx: item #1 clean return
+  (register `8Nn+zVUto8ZREs0Lg/zEP1K98ODl+5XsDC3JbfSgRLo=`, borrow
+  `yTZlWhxMmD+CleCz00NAGxEaaJc1Ngf9S/J8YCxR34A=`, return
+  `Ec6Bkk6sTfVOTvQczckWgPe6ablori30kMG+XZtuHfo=`, confirm
+  `OO9BdLow58vrhT51j/lVcY78EnRej8fswcnQss8ReCo=` — owner paid 300,000 ugnot
+  fee, borrower refunded the full 5,000,000 ugnot deposit) and item #2
+  damage dispute (register `EVFrrXNQXCoSngGjqa96CMU24ZA+v4cj/rN0YflYGLA=`,
+  borrow `juXH3fBS2bE4Uod+KYKkNd1ksrs4/48j9xXUtGHjZE4=`, return
+  `8j56d6st3U0ma1zaRGvFiU+mqRB92czyYf8NIm6Ezz4=`, damage claim 500,000
+  `zygVQVrTQouiwdWEGc1x2+Up+nVxS8j3Es/bV134ubM=`, inspector resolved 300,000
+  `PMZbCw3WEKLyeCh2LNpwkQCplZu0iTs1UungmQSuinA=` — owner paid 400,000 ugnot
+  fee+damage, borrower refunded 1,700,000 ugnot). Afterwards `HeldUgnot()`
+  is 0 and both items are available again. See `docs/DEPLOY.md`.
 
 ## How it works
 

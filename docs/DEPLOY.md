@@ -20,11 +20,31 @@ RPC `https://rpc.onyx.testnets.gno.land:443`, faucet https://faucet.gno.land.
   height 1837342. `gnokey` does not use the VM egress proxy, so RPC went
   through a local shim forwarding to the official egress proxy; the egress
   gate itself was not bypassed.
-- **Activation pending**: Onyx runs the `inert` code-submission policy, so
-  the package is parked (`vm/qpkgmeta_json` status `inert`, reason "waiting
-  for a package approver to enable it") until a `PkgApprovers` address sends
-  `MsgEnablePackage` (the gpao approval daemon). The realm page 404s until
-  then. Once live, run the demo flow below and record its tx hashes.
+- **Activation done**: Onyx runs the `inert` code-submission policy, so the
+  package was parked until a `PkgApprovers` address enabled it. By
+  14 Dec 2026 06:08 WIB the realm page
+  https://onyx.testnets.gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit
+  renders 200 with the PinjamKit board.
+- **Demo run on-chain 14 Dec 2026** (inspector first funded 1 GNOT for gas,
+  tx `KMR6pNofCpijFuf9XNy72ZUsDsSGPP1JeIL2nuNK9dQ=`, height 1841235):
+  - Item #1 "Cordless drill", deposit 5,000,000 / fee 100,000 ugnot/day,
+    borrowed 3 days attaching exactly 5,300,000 ugnot, returned clean:
+    register `8Nn+zVUto8ZREs0Lg/zEP1K98ODl+5XsDC3JbfSgRLo=` (1841238),
+    borrow `yTZlWhxMmD+CleCz00NAGxEaaJc1Ngf9S/J8YCxR34A=` (1841241),
+    return `Ec6Bkk6sTfVOTvQczckWgPe6ablori30kMG+XZtuHfo=` (1841243),
+    confirm `OO9BdLow58vrhT51j/lVcY78EnRej8fswcnQss8ReCo=` (1841246) —
+    `LoanSettled`: ownerPay 300,000, refund 5,000,000, damage 0, late 0.
+  - Item #2 "Projector", deposit 2,000,000 / fee 50,000 ugnot/day, borrowed
+    2 days attaching 2,100,000 ugnot, owner claimed 500,000 damage,
+    inspector assessed 300,000:
+    register `EVFrrXNQXCoSngGjqa96CMU24ZA+v4cj/rN0YflYGLA=` (1841249),
+    borrow `juXH3fBS2bE4Uod+KYKkNd1ksrs4/48j9xXUtGHjZE4=` (1841251),
+    return `8j56d6st3U0ma1zaRGvFiU+mqRB92czyYf8NIm6Ezz4=` (1841254),
+    claim `zygVQVrTQouiwdWEGc1x2+Up+nVxS8j3Es/bV134ubM=` (1841255),
+    resolve `PMZbCw3WEKLyeCh2LNpwkQCplZu0iTs1UungmQSuinA=` (1841257) —
+    `LoanSettled`: ownerPay 400,000 (fee+damage), refund 1,700,000.
+  - Verified after: `HeldUgnot()` = 0, `IsAvailable(1/2)` = true, gnoweb
+    board shows both items available with their last settlements.
 
 ## Steps
 
