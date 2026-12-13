@@ -7,19 +7,21 @@ RPC `https://rpc.onyx.testnets.gno.land:443`, faucet https://faucet.gno.land.
 
 - Toolchain installed locally: gno / gnokey / gnodev / gnoweb **v1.8.1**.
 - `gno test -v .` → 13/13 pass. `gno lint .` → clean.
-- Onyx RPC reachable over HTTPS (network `onyx-1`, height 1,818,875 when
-  checked). Deployer address balance is empty — no account on-chain yet.
-- **Blocker: faucet funding.** The Onyx faucet requires a browser captcha
-  step, so funding the deployer (and the demo borrower) needs a human or a
-  browser session: open https://faucet.gno.land, paste the address, pick the
-  Onyx testnet, submit. Amounts are 100/200/300 GNOT; a deploy plus the demo
-  flow needs well under 100 GNOT (storage deposit is 100 ugnot/byte, the
-  realm is ~20 KB, so ~2 GNOT of deposit plus gas).
-- Note for this VM: `gnokey` does not use the egress proxy environment, so
-  direct `gnokey query/maketx` to the Onyx RPC fails TLS from here
-  (`first record does not look like a TLS handshake`) while `curl` succeeds.
-  Run the signing commands from a machine with direct internet, or put a
-  local CONNECT shim in front of the proxy and point `-remote` at it.
+- Onyx RPC reachable over HTTPS for reads (network `onyx-1`, height
+  1,819,057 when checked 13 Dec 2026). Owner
+  `g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023` and borrower
+  `g10xz3jazxkfn9du698cmnjdgqguk0es0ltm008l` are funded with exactly
+  100 GNOT each (100,000,000 ugnot, verified on-chain via `auth/accounts`).
+- Module path is set to
+  `gno.land/r/g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023/pinjamkit` and
+  tests re-pass 13/13 after the rename.
+- **Blocker: transaction broadcast from this VM.** Reads (GET) work, but
+  POST JSON-RPC to the Onyx RPC is refused by this machine's egress
+  approval gate (HTTP 403), so `gnokey maketx addpkg` cannot broadcast
+  from here until that approval is granted or the signing commands run
+  from a machine with direct internet. A local CONNECT shim does tunnel
+  TLS to the RPC (ALPN `http/1.1` required), but it does not change the
+  POST refusal.
 
 ## Steps
 

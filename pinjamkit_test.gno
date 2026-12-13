@@ -20,7 +20,7 @@ const (
 	dailyFee = int64(100000)  // 0.1 GNOT
 )
 
-var realmAddr = chain.PackageAddress("gno.land/r/dev/pinjamkit")
+var realmAddr = chain.PackageAddress("gno.land/r/g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023/pinjamkit")
 
 func balance(a address) int64 {
 	return banker.NewReadonlyBanker().GetCoin(a, Denom)
