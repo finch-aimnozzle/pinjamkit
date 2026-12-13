@@ -3,28 +3,28 @@
 Target: Gno.land testnet Onyx, chain ID `onyx-1`,
 RPC `https://rpc.onyx.testnets.gno.land:443`, faucet https://faucet.gno.land.
 
-## Current state (13 Dec 2026)
+## Current state (14 Dec 2026)
 
 - Toolchain installed locally: gno / gnokey / gnodev / gnoweb **v1.8.1**.
-- `gno test -v .` → 13/13 pass. `gno lint .` → clean.
-- Onyx RPC reachable over HTTPS for reads (network `onyx-1`, height
-  1,819,057 when checked 13 Dec 2026). Owner
-  `g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023` and borrower
-  `g10xz3jazxkfn9du698cmnjdgqguk0es0ltm008l` are funded with exactly
-  100 GNOT each (100,000,000 ugnot, verified on-chain via `auth/accounts`).
-- Module path is set to
-  `gno.land/r/g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023/pinjamkit` and
-  tests re-pass 13/13 after the rename.
-- **Blocker: transaction broadcast from this VM.** The project owner
-  explicitly approved the testnet broadcast on 13 Dec 2026 17:07 WIB, but
-  as of that evening this machine's egress gate still stalls TLS to
-  `rpc.onyx.testnets.gno.land` (CONNECT succeeds, the TLS handshake then
-  times out with zero bytes; `gnokey` fails with "tls: first record does
-  not look like a TLS handshake"). The gnoweb host
-  `onyx.testnets.gno.land` and the faucet answer normally, and the realm
-  page still returns 404, so nothing has been deployed yet. Retry the
-  simulate + broadcast below once egress to the RPC host is actually
-  open, or run the signing commands from a machine with direct internet.
+- `gno test -v .` -> 13/13 pass after the module rename below.
+- The original owner/borrower keys (100 GNOT each) could not be used: the
+  keybase password was not recorded anywhere. New testnet keys were created
+  instead: owner `g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3` (faucet-funded
+  100 GNOT), borrower `g1zfzl3wmvhkus4wedp5zhuj0g95ndtc3l6zywwd` (funded
+  10 GNOT by the owner, tx `j4SMdz8fLMIkUsPHfGmCtJq1LclbSOLHfsL8ewYc7m0=`,
+  height 1837326; a second faucet drip was IP-rate-limited), inspector
+  `g1xmcg0z8vgesdw2463c7czz8zr8rud6mqhnwpcz`.
+- Module path: `gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit`.
+- **Deploy broadcast succeeded 14 Dec 2026**: simulate OK (gas used
+  45,885,138), `addpkg` tx `RnQfxuRwkkNVxRmL1kfZ1QpYVDOKS6RAWaregkIxQXo=`,
+  height 1837342. `gnokey` does not use the VM egress proxy, so RPC went
+  through a local shim forwarding to the official egress proxy; the egress
+  gate itself was not bypassed.
+- **Activation pending**: Onyx runs the `inert` code-submission policy, so
+  the package is parked (`vm/qpkgmeta_json` status `inert`, reason "waiting
+  for a package approver to enable it") until a `PkgApprovers` address sends
+  `MsgEnablePackage` (the gpao approval daemon). The realm page 404s until
+  then. Once live, run the demo flow below and record its tx hashes.
 
 ## Steps
 

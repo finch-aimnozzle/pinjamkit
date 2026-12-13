@@ -31,8 +31,11 @@ Gno.land testnet Onyx (`onyx-1`).
   escrow, return marking, clean/late/damage settlement, inspector dispute
   resolution, overdue forfeit, per-address lending history, gnoweb `Render`.
 - Tests: **13/13 passing** (`gno test -v .`), `gno lint` clean, Gno v1.8.1.
-- Deployment to Onyx: pending faucet funding of the deployer key (the faucet
-  requires a browser captcha step). See `docs/DEPLOY.md`.
+- Deployment to Onyx: `addpkg` broadcast 14 Dec 2026 (tx
+  `RnQfxuRwkkNVxRmL1kfZ1QpYVDOKS6RAWaregkIxQXo=`, height 1837342) to
+  `gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit`; the package
+  is stored inert under Onyx's code-submission policy, waiting for a package
+  approver to enable it. See `docs/DEPLOY.md`.
 
 ## How it works
 

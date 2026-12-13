@@ -18,12 +18,12 @@ accounted as exactly one active loan, auditable via `HeldUgnot()`.
 
 ## What to fill in before submitting
 
-- [ ] Public repo URL (push to github.com/finch-aimnozzle)
-- [ ] Live deployment link on Onyx testnet (after faucet funding + addpkg)
+- [x] Public repo URL: https://github.com/finch-aimnozzle/pinjamkit
+- [ ] Live deployment link on Onyx testnet: addpkg tx `RnQfxuRwkkNVxRmL1kfZ1QpYVDOKS6RAWaregkIxQXo=` (height 1837342), realm `gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit` — inert, waiting approver enable
 - [ ] Demo video (register → borrow → return → confirm; show gnoweb board
       and the settlement summary, plus a damage-dispute resolve)
-- [ ] Tx hashes from the on-chain demo run
-- [ ] Confirm DoraHacks registration for this hackathon on Sohib's account
+- [ ] Tx hashes from the on-chain demo run (funding borrower: `j4SMdz8fLMIkUsPHfGmCtJq1LclbSOLHfsL8ewYc7m0=` height 1837326; demo calls pending realm activation)
+- [x] Confirm DoraHacks registration for this hackathon on Sohib's account (registered 13 Dec 2026)
 
 ## Judging angles
 

@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	ownerAddr     = address("g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023")
+	ownerAddr     = address("g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3")
 	borrowerAddr  = address("g10xz3jazxkfn9du698cmnjdgqguk0es0ltm008l")
 	inspectorAddr = address("g1uf6y66cg6h06m37jkl3vjy5vvhfl3kv9s93e09")
 	strangerAddr  = address("g1res2dch0hnv8u4nvqmeczed2paq2jyr89se7dw")
@@ -20,7 +20,7 @@ const (
 	dailyFee = int64(100000)  // 0.1 GNOT
 )
 
-var realmAddr = chain.PackageAddress("gno.land/r/g1upsgqczugzxyhvhhcqqka6zf46en4uxq0vc023/pinjamkit")
+var realmAddr = chain.PackageAddress("gno.land/r/g1j5538t8vcqxtezgeemvmewlt08cgk9mn3tm3q3/pinjamkit")
 
 func balance(a address) int64 {
 	return banker.NewReadonlyBanker().GetCoin(a, Denom)
